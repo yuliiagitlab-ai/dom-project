@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manipulation du DOM en JavaScript</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 163, 184, 0.2);
+      --code: #020617;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #020617 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+
+    .hero {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 760px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin: 28px 0;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .js-card {
+      border: 2px solid #00ff88;
+      box-shadow: 0 0 10px #00ff88;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #bfdbfe;
+    }
+
+    pre {
+      background: var(--code);
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 16px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin: 18px 0 0;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    li { margin-bottom: 10px; color: #dbeafe; }
+
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Portfolio • JavaScript • DOM</span>
+      <h1>Manipulation du DOM avec <code>createElement</code>, <code>appendChild</code> et <code>innerHTML</code></h1>
+      <p class="lead">
+        Le DOM (Document Object Model) est une structure d’une page HTML sous forme d’un arbre d’objets, que JavaScript peut manipuler.Cette page présente trois méthodes essentielles en JavaScript pour créer, insérer et modifier dynamiquement des éléments HTML. Ces techniques sont fondamentales pour rendre une interface web interactive et réactive. 
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3><code>createElement</code></h3>
+        <p>
+          La méthode <code>createElement</code> permet de créer un nouvel élément HTML en JavaScript. Elle génère un nœud dans le DOM, mais celui-ci n'est pas encore visible tant qu'il n'a pas été ajouté à la page.
+        </p>
+        <pre><code>const paragraphe = document.createElement('p');</code></pre>
+      </article>
+
+      <article class="card">
+        <h3><code>appendChild</code></h3>
+        <p>
+          La méthode <code>appendChild</code> permet d'ajouter un élément créé à l'intérieur d'un élément déjà présent dans la page. C'est à ce moment-là que le nouvel élément devient visible pour l'utilisateur.
+        </p>
+        <pre><code>document.body.appendChild(paragraphe);</code></pre>
+      </article>
+
+      <article class="card">
+        <h3><code>innerHTML</code></h3>
+        <p>
+          La propriété <code>innerHTML</code> sert à modifier le contenu HTML d'un élément. Elle peut insérer du texte, des balises HTML ou remplacer entièrement le contenu existant.
+        </p>
+        <pre><code>element.innerHTML = 'Nouveau contenu HTML';</code></pre>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Syntaxe de <code>innerHTML</code></h2>
+      <p><code>element.innerHTML = nouveauContenuHTML</code></p>
+      <ul>
+        <li><strong>element</strong> : l'élément dont le contenu sera modifié.</li>
+        <li><strong>nouveauContenuHTML</strong> : la chaîne de caractères contenant le nouveau code HTML.</li>
+      </ul>
+      <p style="margin-top:16px;">
+        Exemple : cette propriété peut ajouter le texte <em>« Ceci est un nouveau paragraphe ajouté dynamiquement. »</em> à l'intérieur d'un élément déjà créé précédemment.
+      </p>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h2>Exemple combiné</h2>
+      <p>
+        Voici un exemple simple qui combine les trois concepts : création d'un paragraphe, ajout dans le document et insertion d'un contenu HTML dynamique.
+      </p>
+      <pre><code>&lt;script&gt;
+  const paragraphe = document.createElement('p');
+  paragraphe.innerHTML = 'Ceci est un nouveau paragraphe ajouté dynamiquement.';
+  document.body.appendChild(paragraphe);
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h2>Points importants</h2>
+      <ul>
+        <li><code>createElement</code> crée un nœud dans le DOM, mais ne l'affiche pas tant qu'il n'est pas ajouté à un élément existant avec <code>appendChild</code>.</li>
+        <li><code>innerHTML</code> est pratique, mais il doit être utilisé avec précaution pour éviter les failles de sécurité, notamment les attaques XSS, si le contenu vient de sources non fiables.</li>
+        <li>Pour des modifications de texte simple, il est préférable d'utiliser <code>textContent</code>.</li>
+        <li>La manipulation du DOM peut avoir un impact sur les performances si elle est effectuée très fréquemment. Il est donc conseillé de limiter les modifications inutiles.</li>
+      </ul>
+    </section>
+
+    <section class="card js-card" style="margin-top: 20px;">
+      <!-- ✅ container for JS -->
+      <div id="container"></div>
+    </section>
+
+    <section class="card js-card" style="margin-top: 20px;">
+      <!-- ✅ second container for innerHTML example -->
+      <div id="another-container"></div>
+    </section>
+
+    <section class="card" style="margin-top: 20px;">
+      <h2>Conclusion</h2>
+      <p>
+        <code>createElement</code>, <code>appendChild</code> et <code>innerHTML</code> sont des outils puissants pour manipuler DOM et rendre les pages web dynamiques. Ils permettent de créer, d’ajouter et de modifier des éléments HTML en fonction des interactions de l’utilisateur ou des données provenant de sources externes.
+
+        <br><br>Ce mini-projet démontre ma compréhension des bases du DOM en JavaScript ainsi que ma capacité à structurer du contenu pédagogique en HTML et CSS.
+      </p>
+    </section>
+
+    <p class="footer">Projet portfolio de preformation coding BF</p>
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
