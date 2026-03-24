@@ -23,6 +23,13 @@ It demonstrates my understanding of the **Document Object Model (DOM)** and how 
 
 ---
 
+## How to Run
+
+Visit link:
+https://yuliiagitlab-ai.github.io/dom-project/
+
+---
+
 ## 🛠️ Technologies Used
 - HTML5
 - CSS3
